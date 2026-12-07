@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة الإدارة | AR Brand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <section id="loginPanel" class="login">
+    <form id="loginForm" class="login-card">
+      <h1>AR BRAND — لوحة الإدارة</h1>
+      <input type="password" id="keyInput" placeholder="مفتاح الإدارة" autocomplete="current-password" required>
+      <p id="loginError" class="error" hidden></p>
+      <button class="btn primary" type="submit">دخول</button>
+      <a href="/">العودة للمتجر</a>
+    </form>
+  </section>
+
+  <section id="dashboard" hidden>
+    <header class="topbar">
+      <div class="brandbar"><b>AR BRAND — لوحة الإدارة</b><span class="online" id="online">متصل</span></div>
+      <div class="topbar-actions">
+        <button class="btn small" id="refreshBtn" type="button">تحديث</button>
+        <button class="btn small" id="logoutBtn" type="button">خروج</button>
+      </div>
+    </header>
+    <main>
+      <div class="stats">
+        <div class="stat"><span>إجمالي الطلبات</span><b id="statTotal">0</b></div>
+        <div class="stat is-new"><span>طلبات جديدة</span><b id="statNew">0</b></div>
+      </div>
+      <h2 class="section-title">المخزون</h2>
+      <div class="stock-list" id="stockList"></div>
+      <div class="filters" id="filters"></div>
+      <h2 class="section-title">أحدث الطلبات</h2>
+      <div class="orders" id="orders"></div>
+      <p class="hint">دوس على أي طلب عشان تشوف الهاتف والعنوان والمنتجات. اللوحة بتتحدّث لوحدها كل 30 ثانية.</p>
+      <div class="guide">
+        <h3>طريقة الاستخدام</h3>
+        <ol>
+          <li>العميل يطلب من موقعك.</li>
+          <li>الطلب يظهر هنا تلقائيًا.</li>
+          <li>افتح الطلب وشوف الاسم والتليفون والعنوان والمنتجات.</li>
+          <li>كلّمه واتساب وأكّد الطلب.</li>
+          <li>غيّر حالة الطلب من القايمة.</li>
+        </ol>
+      </div>
+    </main>
+  </section>
+  <script src="store-data.js?v=30"></script>
+  <script src="admin.js?v=30"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR Brand | Hoodies</title>
+  <meta name="description" content="Heavyweight hoodies made in Egypt.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+  /* Runs before first paint: theme + language (no flash behind the curtain) and the intro state */
+  (function () {
+    var d = document.documentElement, g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    d.dataset.theme = g('ar-theme') || 'light';
+    var l = g('ar-lang') || ((navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
+    d.lang = l; d.dir = l === 'ar' ? 'rtl' : 'ltr';
+    window.__introStart = function () {
+      if (window.__introGo) return; window.__introGo = true;
+      d.classList.add('intro-go');
+      try { document.dispatchEvent(new Event('introgo')); } catch (e) { /* old browser */ }
+    };
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { window.__introStart(); return; }
+    d.classList.add('intro');
+    setTimeout(window.__introStart, 4200); // safety net: the hero can never stay hidden
+  })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=32">
+</head>
+<body data-page="home">
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <img data-logo alt="">
+    </div>
+    <span></span>
+  </div>
+  <!-- Intro curtain: lifts by itself (independent of script.js), so the page can never get stuck on the intro -->
+  <script>
+  (function () {
+    var l = document.getElementById('loader');
+    var go = window.__introStart || function () { document.documentElement.classList.add('intro-go'); };
+    if (!l) { go(); return; }
+    var closed = false, loaded = document.readyState === 'complete', waited = false, photo = false;
+    function hide() {
+      if (closed) return; closed = true;
+      l.classList.add('leaving');                          // 1) logo fades out
+      setTimeout(function () {
+        l.classList.add('done');                           // 2) curtain lifts
+        setTimeout(go, 220);                               // 3) hero animates in while the curtain is still moving
+        setTimeout(function () { if (l.parentNode) l.parentNode.removeChild(l); }, 1300);
+      }, 380);
+    }
+    function check() { if (loaded && waited && photo) hide(); }
+    if (!loaded) window.addEventListener('load', function () { loaded = true; check(); });
+    setTimeout(function () { waited = true; check(); }, 1000);
+    var ready = function () { photo = true; check(); };
+    var poll = setInterval(function () {                   // wait until the hero video's first frame is ready
+      var v = document.getElementById('heroVideo');
+      if (document.readyState !== 'loading' && (!v || v.preload === 'none' || v.readyState >= 2)) { clearInterval(poll); ready(); }
+    }, 80);
+    setTimeout(hide, 2600);
+  })();
+  </script>
+
+  <!-- Announcement + header (transparent over the hero, solid after scrolling) -->
+  <div class="top" id="topBar">
+    <div class="announce">
+      <button class="arrow" id="annPrev" data-i-aria="ann.prev">←</button>
+      <div class="announce-text" id="annText"></div>
+      <button class="arrow" id="annNext" data-i-aria="ann.next">→</button>
+    </div>
+    <header class="header">
+      <div class="header-in">
+        <div class="left">
+          <button class="icon-btn menu-btn" id="menuBtn" data-i-aria="menu.open"><span></span><span></span><span></span></button>
+          <div class="lang-switch" role="group" data-i-aria="lang.group.aria">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+          </div>
+          <nav class="nav" aria-label="Main">
+            <a href="hoodies.html" data-filter="hoodie" data-i="nav.hoodies">Hoodies</a>
+            <a href="#ladder" data-i="nav.offers">Offers</a>
+          </nav>
+        </div>
+        <a class="brand" href="#top" aria-label="AR Brand"><img data-logo alt="AR Brand"></a>
+        <div class="tools">
+          <button class="icon-btn" id="themeBtn" data-i-aria="theme.aria">
+            <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg>
+            <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          </button>
+          <button class="icon-btn" id="searchBtn" data-i-aria="search.aria">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg>
+          </button>
+          <button class="icon-btn cart-btn" id="cartBtn" data-i-aria="cart.aria">
+            <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg>
+            <b class="cart-count" id="cartCount">0</b>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="mega-menu" id="megaMenu" aria-hidden="true">
+      <a class="mega-card" href="hoodies.html" data-filter="hoodie">
+        <img data-image="mega-hoodie" alt="" loading="lazy">
+        <span data-i="nav.hoodies">Hoodies</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Menu drawer (mobile) -->
+  <aside class="menu" id="menu" aria-hidden="true">
+    <div class="menu-head">
+      <img data-logo alt="AR Brand">
+      <button class="x" data-close data-i-aria="menu.close">×</button>
+    </div>
+    <nav>
+      <a href="hoodies.html" data-filter="hoodie" data-i="nav.hoodies">Hoodies</a>
+      <a href="#ladder" data-i="nav.offers">Offers</a>
+      <a href="#footer" data-i="nav.about">About</a>
+    </nav>
+  </aside>
+
+  <main id="top">
+    <!-- Hero media paths are configured in store-data.js. -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <video id="heroVideo" muted loop playsinline preload="auto" aria-hidden="true">
+        </video>
+      </div>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <h1 class="sr">AR Brand</h1>
+        <div class="hero-text" id="heroText">
+          <div class="hs on"><div class="hl" data-i="hero.1.t"></div><p data-i="hero.1.p"></p></div>
+        </div>
+        <a class="btn" href="#shop" data-filter="all" data-i="hero.cta">Shop now</a>
+      </div>
+    </section>
+
+    <!-- Moving strip -->
+    <div class="strip" aria-hidden="true"><div class="track" id="strip"></div></div>
+
+    <!-- COLLECTIONS -->
+    <section class="sec" id="collections">
+      <div class="sec-head"><h2 data-i="col.title">Shop by collection</h2></div>
+      <div class="col-grid">
+        <a class="col-card" href="hoodies.html" data-filter="hoodie" style="--bg:#8b8d84">
+          <svg data-art="hoodie" data-color="#2b2c2e" viewBox="0 0 200 230" aria-hidden="true"></svg>
+          <img data-image="collection-hoodie" alt="" loading="lazy" onerror="this.remove()">
+          <h3 data-i="nav.hoodies"></h3><span class="go" data-count="hoodie"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="sec" id="shop">
+      <div class="sec-head">
+        <h2 id="shopTitle" data-i="shop.title">Best sellers</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" data-tab="all" aria-selected="true" data-i="tab.all">All</button>
+          <button class="tab" role="tab" data-tab="hoodie" aria-selected="false" data-i="nav.hoodies">Hoodies</button>
+        </div>
+        <a class="shop-all" href="products.html" data-i="shop.viewAll">View all products</a>
+      </div>
+      <div class="toolbar">
+        <span id="count" aria-live="polite"></span>
+        <div class="filters">
+          <select id="colorSel" data-i-aria="color.label"></select>
+          <select id="sortSel" data-i-aria="sort.label"></select>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="none" id="noResults" hidden><span data-i="shop.none"></span> <button class="link" id="resetFilters" data-i="shop.reset"></button></p>
+    </section>
+
+    <!-- BRAND PHOTOS (files listed in store-data.js > assets.brandGallery; hides itself if none load) -->
+    <section class="sec" id="brandGallery" hidden>
+      <div class="sec-head">
+        <h2 data-i="brand.title">The AR look</h2>
+        <p data-i="brand.subtitle">Real photos of our pieces.</p>
+      </div>
+      <div class="brand-wrap">
+        <button type="button" class="brand-arrow brand-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+        <div class="brand-grid" id="brandGrid"></div>
+        <button type="button" class="brand-arrow brand-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+      </div>
+      <div class="brand-dots" id="brandDots" aria-hidden="true"></div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" aria-label="Store benefits">
+      <div class="feat"><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7"></path><circle cx="6.5" cy="17.5" r="1.8"></circle><circle cx="17.5" cy="17.5" r="1.8"></circle></svg><div><b data-i="f.1.t"></b><span data-i="f.1.s"></span></div></div>
+      <div class="feat"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2M20 4v4h-4M4 20v-4h4"></path></svg><div><b data-i="f.2.t"></b><span data-i="f.2.s"></span></div></div>
+      <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg><div><b data-i="f.3.t"></b><span data-i="f.3.s"></span></div></div>
+      <div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12"></rect><circle cx="12" cy="12" r="2.6"></circle><path d="M6.5 9.5v.01M17.5 14.5v.01"></path></svg><div><b data-i="f.4.t"></b><span data-i="f.4.s"></span></div></div>
+    </section>
+
+    <!-- DISCOUNT LADDER -->
+    <section class="ladder" id="ladder">
+      <div class="ladder-in">
+        <h2 data-i="lad.title">Buy more, save more</h2>
+        <p data-i="lad.p"></p>
+        <h3 class="lad-sub" data-i="lad.h"></h3>
+        <div class="stairs" id="hoodieStairs"></div>
+      </div>
+    </section>
+
+    <!-- Optional WhatsApp chat photos are configured in store-data.js. -->
+    <section class="sec" id="whatsappChats" hidden>
+      <div class="sec-head">
+        <h2 data-i="chat.title"></h2>
+        <p data-i="chat.subtitle"></p>
+      </div>
+      <div class="chat-gallery" id="chatGallery"></div>
+    </section>
+
+  </main>
+
+  <footer id="footer">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img data-logo alt="AR Brand">
+        <p data-i="ft.tag">Streetwear made in Egypt.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i="ft.shop">Shop</h4>
+        <a href="hoodies.html" data-filter="hoodie" data-i="nav.hoodies"></a>
+        <a href="#ladder" data-i="nav.offers"></a>
+      </div>
+      <div class="foot-col">
+        <h4 data-i="ft.help">Help</h4>
+        <button data-info="shipping" data-i="ft.ship"></button>
+        <button data-info="exchange" data-i="ft.exchange"></button>
+        <button data-sizeguide data-i="ft.size"></button>
+        <button data-info="contact" data-i="ft.contact"></button>
+      </div>
+      <div class="foot-col">
+        <h4 data-i="ft.follow">Follow</h4>
+        <a id="igLink" target="_blank" rel="noopener">Instagram</a>
+        <a id="ttLink" target="_blank" rel="noopener">TikTok</a>
+        <a id="fbLink" target="_blank" rel="noopener">Facebook</a>
+        <a id="waLink2" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot-bottom"><span data-i="ft.pay"></span><span>© 2026 AR Brand</span></div>
+  </footer>
+
+  <nav class="bottom-nav" data-i-aria="bottom.nav.aria">
+    <a class="bottom-item" href="products.html" data-i-aria="bottom.shop.aria">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M8 20v-6h8v6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path></svg>
+      <span data-i="bottom.shop">Shop</span>
+    </a>
+    <button class="bottom-item" id="bottomWishlist" type="button" data-i-aria="bottom.wishlist.aria" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"></path></svg>
+      <span data-i="bottom.wishlist">Wishlist</span>
+    </button>
+    <button class="bottom-item" id="bottomCart" type="button" data-i-aria="bottom.cart.aria">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L22 8H6M10 21h.01M18 21h.01"></path></svg>
+      <span data-i="bottom.cart">Cart</span>
+      <b class="bottom-count" id="bottomCartCount">0</b>
+    </button>
+    <button class="bottom-item" id="bottomAccount" type="button" data-i-aria="bottom.account.aria">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+      <span data-i="bottom.account">My account</span>
+    </button>
+  </nav>
+
+  <!-- Floating buttons -->
+  <a class="wa" id="waBtn" target="_blank" rel="noopener" data-i-aria="wa.aria">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+  <button class="totop" id="toTop" data-i-aria="top.aria"><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"></path></svg></button>
+
+  <!-- Product page (full screen) -->
+  <div class="pdp" id="pdp" aria-hidden="true" role="dialog">
+    <div class="pdp-bar">
+      <button class="link back" data-back data-i="pdp.back">Back</button>
+      <img data-logo alt="AR Brand" class="pdp-logo">
+      <button class="icon-btn" data-cart-open data-i-aria="cart.aria">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg>
+      </button>
+    </div>
+    <div class="pdp-top" id="pdpTop"></div>
+    <section class="pdp-rel"><h2 data-i="pdp.related"></h2><div class="grid" id="pdpRelated"></div></section>
+  </div>
+
+  <!-- Quick view + sheets -->
+  <div class="modal" id="qv" aria-hidden="true" role="dialog">
+    <div class="modal-box"><button class="x close" data-modal-close data-i-aria="menu.close">×</button><div class="pdp-top" id="qvBody"></div></div>
+  </div>
+  <div class="modal sheet" id="sheet" aria-hidden="true" role="dialog">
+    <div class="modal-box narrow"><button class="x close" data-modal-close data-i-aria="menu.close">×</button><div id="sheetBody"></div></div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-hidden="true" data-view="cart" role="dialog">
+    <header class="cart-head">
+      <h2 id="cartTitle"></h2>
+      <button class="x" data-close data-i-aria="cart.close">×</button>
+    </header>
+
+    <section class="v v-cart">
+      <div class="tiers">
+        <p id="tierMsg"></p>
+        <div class="bar">
+          <i id="barFill"></i>
+          <b data-n="1" style="--x:33.3%"></b><b data-n="2" style="--x:66.6%"></b><b data-n="3" style="--x:100%"></b>
+        </div>
+      </div>
+      <div class="lines" id="lines"></div>
+      <div class="cart-foot" id="cartFoot">
+        <dl class="sum">
+          <div><dt data-i="sum.sub"></dt><dd id="sSub"></dd></div>
+          <div class="disc"><dt id="sDiscLabel"></dt><dd id="sDisc"></dd></div>
+          <div><dt data-i="sum.ship"></dt><dd id="sShip"></dd></div>
+          <div class="total"><dt data-i="sum.total"></dt><dd id="sTotal"></dd></div>
+        </dl>
+        <button class="btn solid wide" id="toCheckout" data-i="cart.checkout"></button>
+      </div>
+    </section>
+
+    <section class="v v-checkout">
+      <form id="orderForm" novalidate>
+        <button type="button" class="link back" id="backToCart" data-i="co.back"></button>
+        <h3 data-i="co.details"></h3>
+        <label><span data-i="co.name"></span><input name="name" autocomplete="name" required><small></small></label>
+        <label><span data-i="co.phone"></span><input name="phone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required><small></small></label>
+        <label><span data-i="co.gov"></span><select name="governorate" id="govSel" required></select><small></small></label>
+        <label id="deliveryAreaWrap" hidden><span data-i="co.area"></span><select name="deliveryArea" id="deliveryAreaSel"></select><small></small></label>
+        <label><span data-i="co.address"></span><input name="address" autocomplete="street-address" required><small></small></label>
+        <fieldset>
+          <legend data-i="co.pay"></legend>
+          <label class="radio"><input type="radio" name="pay" value="cod" checked><span data-i="pay.cod"></span></label>
+          <label class="radio"><input type="radio" name="pay" value="instapay"><span data-i="pay.insta"></span></label>
+          <label class="radio"><input type="radio" name="pay" value="etisalat_cash"><span data-i="pay.etisalat"></span></label>
+        </fieldset>
+        <p id="paymentHelp" class="payment-help" aria-live="polite"></p>
+        <dl class="sum">
+          <div><dt data-i="sum.sub"></dt><dd id="coSub"></dd></div>
+          <div class="disc" id="coDiscRow"><dt id="coDiscLabel"></dt><dd id="coDisc"></dd></div>
+          <div><dt data-i="sum.ship"></dt><dd id="coShip"></dd></div>
+        </dl>
+        <div class="co-total"><span data-i="co.total"></span><b id="coTotal"></b></div>
+      </form>
+      <div class="checkout-action">
+        <button class="btn solid wide" id="submitOrder" type="submit" form="orderForm" data-i="co.disabled" disabled></button>
+        <p class="form-error" data-i="co.disabledNotice"></p>
+      </div>
+    </section>
+
+  </aside>
+
+  <!-- SEARCH -->
+  <div class="search-panel" id="searchPanel">
+    <div class="search-inner">
+      <span data-i="search.title"></span>
+      <button class="x" id="searchClose" data-i-aria="menu.close">×</button>
+      <input type="search" id="searchInput" data-i-ph="search.ph">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="store-data.js?v=30"></script>
+  <script src="script.js?v=33"></script>
+</body>
+</html>

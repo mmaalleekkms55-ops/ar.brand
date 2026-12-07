@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review your AR Brand cart and delivery options.">
+  <title>Checkout | AR Brand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=30">
+</head>
+<body class="checkout-page">
+  <header class="checkout-header">
+    <a class="checkout-logo" href="/" aria-label="AR Brand home"><img data-logo alt="AR Brand"></a>
+    <span id="secureLabel">Checkout</span>
+    <a class="checkout-back" href="/" id="continueShopping">Continue shopping</a>
+  </header>
+
+  <main class="checkout-main">
+    <section class="checkout-column">
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <h1 id="pageTitle">Checkout</h1>
+        <section class="checkout-section">
+          <h2 id="deliveryTitle">Delivery details</h2>
+          <label>
+            <span id="nameLabel">Full name</span>
+            <input name="name" autocomplete="name" required minlength="3" maxlength="100">
+            <small></small>
+          </label>
+          <label>
+            <span id="phoneLabel">Phone number</span>
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" pattern="01[0125][0-9]{8}" required>
+            <small></small>
+          </label>
+          <label>
+            <span id="governorateLabel">Governorate</span>
+            <select name="governorate" id="governorate" required>
+              <option value="">Choose your governorate</option>
+            </select>
+            <small></small>
+          </label>
+          <label id="deliveryAreaWrap" hidden>
+            <span id="areaLabel">Specific area</span>
+            <select name="deliveryArea" id="deliveryArea">
+              <option value="">Choose an area (optional)</option>
+            </select>
+          </label>
+          <label>
+            <span id="addressLabel">Full address</span>
+            <input name="address" autocomplete="street-address" required minlength="8" maxlength="300">
+            <small></small>
+          </label>
+        </section>
+
+        <section class="checkout-section">
+          <h2 id="paymentTitle">Payment method</h2>
+          <label class="checkout-payment">
+            <input type="radio" name="paymentMethod" value="cod" checked>
+            <span><b id="codLabel">Cash on delivery</b><small id="codDescription">Pay when your order arrives.</small></span>
+          </label>
+          <label class="checkout-payment">
+            <input type="radio" name="paymentMethod" value="instapay">
+            <span><b>InstaPay</b><small id="instapayDescription">Transfer manually after placing the order.</small></span>
+          </label>
+          <label class="checkout-payment">
+            <input type="radio" name="paymentMethod" value="etisalat_cash">
+            <span><b id="etisalatLabel">Etisalat Cash (اتصالات كاش)</b><small id="etisalatDescription">Transfer manually after placing the order.</small></span>
+          </label>
+          <p id="paymentHelp" class="checkout-payment-help" aria-live="polite"></p>
+        </section>
+
+        <section class="checkout-section">
+          <h2 id="promoTitle">Promo code</h2>
+          <div class="promo-row">
+            <input id="promoCode" type="text" disabled aria-describedby="promoNote">
+            <button type="button" disabled id="promoApply">Coming soon</button>
+          </div>
+          <small id="promoNote" class="checkout-muted">Promo codes will be available soon. No discount is applied.</small>
+        </section>
+        <p id="orderStatusNotice" class="checkout-muted" role="status" aria-live="polite"></p>
+        <p id="checkoutError" class="form-error" role="alert" hidden></p>
+        <button id="submitOrder" class="btn solid wide checkout-submit" type="submit" disabled>Place order</button>
+      </form>
+    </section>
+
+    <aside class="checkout-summary">
+      <h2 id="summaryTitle">Your order</h2>
+      <div id="checkoutItems" class="checkout-items"></div>
+      <div id="emptyCart" class="checkout-empty" hidden>
+        <p id="emptyCartMessage">Your cart is empty.</p>
+        <a class="btn outline wide" href="/" id="returnToStore">Return to store</a>
+      </div>
+      <dl class="checkout-totals">
+        <div><dt id="subtotalLabel">Subtotal</dt><dd id="subtotalValue">—</dd></div>
+        <div id="discountRow" hidden><dt id="discountLabel">Discount</dt><dd id="discountValue">—</dd></div>
+        <div><dt id="shippingLabel">Shipping</dt><dd id="shippingValue">Choose governorate</dd></div>
+        <div class="checkout-grand-total"><dt id="totalLabel">Total</dt><dd id="totalValue">—</dd></div>
+      </dl>
+      <p class="checkout-muted" id="shippingNote">Free shipping threshold applies as configured.</p>
+    </aside>
+  </main>
+
+  <script src="store-data.js?v=31"></script>
+  <script src="checkout.js?v=31"></script>
+</body>
+</html>
